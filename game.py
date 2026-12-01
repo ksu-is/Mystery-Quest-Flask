@@ -3,33 +3,10 @@ from flask import Flask, render_template, request # Import render_template and r
 
 app = Flask(__name__)
 
-# Defining the rooms, hopefully can move this section to a separate JSON file later for easier management
-rooms = {
-    'start': {
-        'description': "You are in a dimly lit cave. There's a faint path to the north and a dark hole to the south.",
-        'choices': {
-            'north': 'forest_edge',
-            'south': 'dark_hole'
-        }
-    },
-    'forest_edge': {
-        'description': "You emerge from the cave into a dense forest. A faint path leads east, and the cave entrance is behind you.",
-        'choices': {
-            'east': 'old_ruins',
-            'west': 'start'
-        }
-    },
-    'dark_hole': {
-        'description': "You bravely venture into the dark hole. It's a dead end! There's nothing but solid rock further in. You must turn back.",
-        'choices': {
-            'back': 'start'
-        }
-    },
-    'old_ruins': {
-        'description': "You discover ancient ruins, overgrown with vines. Sunlight filters through crumbling walls, illuminating a hidden treasure chest! You open it to find untold riches. Congratulations, Adventurer, you've won!",
-        'choices': {}
-    }
-}
+# Changed code to JSON file, then AI used to code following 2 lines opening JSON file 
+with open('story.json', 'r') as file:
+    rooms = json.load(file)
+
 
 @app.route('/')
 @app.route('/play/<room_id>') # This new route captures a variable part of the URL: <room_id>
