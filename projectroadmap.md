@@ -11,13 +11,13 @@ I looked at online resources for text-based games using flask interface and foun
 ## Sprint 2
 - [x] Copy game Python and html file from https://pontalk.com/embark-on-a-text-adventure-building-a-simple-game-with-flask/ as a base to build code upon
 - [x] Create separate .css file
-- [ ] Begin drafting story plot and create a story map 
+- [x] Begin drafting story plot and create a story map 
 - [x] Research JSON module for Python to create separate JSON file for story details
 
 
 ## Sprint 3
 - [ ] Continue work on project, including things not completed in previous sprint
-- [ ] Update AI_USAGE.md for any additional AI assistance
+- [ ] Update AI_USAGE.md for any additional AI usage
 - [ ] Create Presentation Slide
 
 ## Further goals to work on:
