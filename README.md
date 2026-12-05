@@ -1,2 +1,11 @@
 # Mystery-Quest-Flask
-This will be a murder mystery text=based story game that will follow a storyline where the users will have to make choices and decisions that will decide the final ending. This game will be coded with Python and use Flask to create a browser-based interface that the game will play through.
+This is an interactive mystery adventure where players investigate the "death" of a beloved lucky cat. The game will have a web-based interface where the player will make choices that decide the final ending. Using Flask, the project features visual novel-style scenes, sprites, evidence collection, and branching choices that lead to good or bad ending.
+
+## How to Run:
+1. download the repository
+2. run the game.py file
+    - the game uses json and Flask modules, so installation of Flask is needed. 
+    
+
+## Background and Sprites:
+To create the visual novel style, backgrounds and sprites will be used. All backgrounds are free assets from the ibisPaint X material tool library. All sprites were drawn by me. 
