@@ -9,24 +9,47 @@
 
 </head>
 <body>
-    <h1>Your Text Adventure!</h1>
-    <p>{{ description }}</p>
+    <h1>Who Killed My Lucky Cat?</h1>
+   
+    <div class="scene"
+         {% if background %}style="background-image: url('{{ url_for('static', filename='backgrounds/' + background + '.jpg') }}');"{% endif %}>
+        <div class="sprites">
+            {% for sprite in sprites %}
+                <img src="{{ url_for('static', filename='sprites/' + sprite + '.png') }}" class="sprite">
+            {% endfor %}
+        </div>
+    </div>
 
-    {% if choices %} {# If there are choices, show them #}
+    <p>{% if speaker %}<strong>{{ speaker }}</strong>: {% endif %}{{ description }}</p>
+
+    {% if next_line %}
+        <div class="next-line">
+            <a href="{{ url_for('play_game', scene_id=scene_id, line_index=next_line) }}">Next</a>
+        </div>
+
+    {% elif choices %} {# If there are choices, show them #}
         <div class="choices">
-            <p>What do you do?</p>
+            <p>{{prompt or 'What do you want to do?'}}</p> {# Line for prompt or default prompt #}
             {% for choice_text, next_room_id in choices.items() %} {# Loop through the choices #}
                 <span class="choice-item">
-                    {# Create a link that goes to the 'play_game' route with the next room's ID #}
-                    &gt; <a href="{{ url_for('play_game', room_id=next_room_id) }}">{{ choice_text.capitalize() }}</a>
+                    {# Create a link that goes to the 'play_scene' route with the next scene's ID #}
+                    &gt; <a href="{{ url_for('play_game', scene_id=next_room_id) }}">{{ choice_text }}</a>
                 </span>
             {% endfor %}
         </div>
+
+    {% elif next_scene %} {# If there's a next scene with no choices, no prompt #}
+        <div class="choices">
+            <span class="choice-item">
+                <a href="{{ url_for('play_game', scene_id=next_scene) }}">Continue</a>
+            </span>
+        </div>
+
     {% else %} {# If no choices, the game has ended #}
         <div class="end-game-message">
-            <p>The adventure concludes here!</p>
+            <p>The end!</p>
             <div class="restart-link">
-                <a href="{{ url_for('play_game', room_id='start') }}">Start A New Adventure!</a>
+                <a href="{{ url_for('play_game', scene_id='scene_1') }}">Start Over</a>
             </div>
         </div>
     {% endif %}

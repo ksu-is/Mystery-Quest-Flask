@@ -3,32 +3,58 @@ from flask import Flask, render_template, request # Import render_template and r
 
 app = Flask(__name__)
 
-# Changed code to JSON file, then AI used to code following 2 lines opening JSON file 
-with open('story.json', 'r') as file:
-    rooms = json.load(file)
+# Changed code to JSON file, AI used to code opening JSON file 
+with open('story.json', 'r', encoding='utf-8') as file:
+    scenes = json.load(file)
 
+# Function to return background and sprites for a given line index from JSON data.
+def play_scene(lines, index):
+    background = None
+    sprites = []
+    for line in lines[:index + 1]:
+        if 'background' in line:
+            background = line['background']
+        if 'sprites' in line:
+            sprites = list(line['sprites'])
+        if 'add_sprites' in line:
+            sprites += line['add_sprites']
+    return background, sprites
+        
 
 @app.route('/')
-@app.route('/play/<room_id>') # This new route captures a variable part of the URL: <room_id>
-def play_game(room_id='start'): # room_id will be 'start' by default if no <room_id> is in the URL
-    # Get the current room's data from our 'rooms' dictionary
-    # .get() is safer than direct access (rooms[room_id]) as it returns None if key not found
-    current_room = rooms.get(room_id)
+@app.route('/play/<scene_id>') # This new route captures a variable part of the URL: <scene_id>
+@app.route('/play/<scene_id>/<int:line_index>') # This new route captures a variable part of the URL: <scene_id> and <line_index>
+def play_game(scene_id='scene_1', line_index=0): # scene_id will be 'start' by default if no <scene_id> is in the URL
+    current_scene = scenes.get(scene_id)
 
-    # If the room_id is invalid (doesn't exist in our dictionary)
-    if not current_room:
-        # We'll redirect the player to the start of the game or show an error
+    # If the scene_id is invalid (doesn't exist in our dictionary)
+    if not current_scene:
+        # Redirect the player to the start of the game or show an error
         return render_template(
             'game.html',
-            description="You find yourself lost in the void. It seems you've wandered off the path! Try again.",
-            choices={'return to start': 'start'}
+            description="You find yourself lost in the haze of classwork. It seems you've lost the plot! Try again.",
+            choices={'return to start': 'start'},
         )
 
-    # Render the game.html template, passing the room's description and choices
+    # Getting the current line of dialogue or description from JSON (AI Generated code)
+    lines = current_scene.get('lines') or [{}]
+    line_index = min(line_index, len(lines) - 1)  # Ensure we don't go out of bounds
+    is_last = line_index == len(lines) - 1
+    line = lines[line_index]
+    background, sprites = play_scene(lines, line_index)
+
+    # Render the game.html template.
     return render_template(
         'game.html',
-        description=current_room['description'],
-        choices=current_room['choices']
+        scene_id = scene_id,
+        speaker = line.get('speaker'),
+        description = line.get('text', ''),
+        background = background,
+            sprites = sprites,
+            next_line= None if is_last else line_index + 1,
+        prompt = current_scene.get('prompt') if is_last else None,
+        choices = current_scene.get('choices', {}) if is_last else {},
+        next_scene = current_scene.get('next') if is_last else None
     )
 
 if __name__ == '__main__':

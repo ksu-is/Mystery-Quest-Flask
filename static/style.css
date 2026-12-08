@@ -67,3 +67,24 @@
             margin-top: 20px;
             text-align: center;
         }
+        /* Scene container for art. */
+        .scene {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-color: #222;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 20px;
+        }
+        .sprites {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .sprites img {
+            height: 100%;
+            max-width: 45%;
+            object-fit: contain;
+        }
