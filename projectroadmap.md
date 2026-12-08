@@ -16,9 +16,10 @@ I looked at online resources for text-based games using flask interface and foun
 
 
 ## Sprint 3
-- [ ] Continue work on project, including things not completed in previous sprint
-- [ ] Update AI_USAGE.md for any additional AI usage
-- [ ] Create Presentation Slide
+- [X] Continue work on project, including things not completed in previous sprint
+- [X] Update AI_USAGE.md for any additional AI usage
+- [X] Create Presentation Slide
 
 ## Further goals to work on:
-- [ ] Create artwork for backgrounds and sprites to use for visuals
+- [X] Create artwork for backgrounds and sprites to use for visuals
+- [ ] Work on further improvements from the README.md

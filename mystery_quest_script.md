@@ -2,7 +2,7 @@
 [For narration blocks in a scene.]
 Name: "For dialogue in scene."
 <For Choice in Scene: 'this' or 'that'>
-(for backgrounds and sprites. Blank means clear of backgrounds and sprites. Add means add to existing sprites. Change means change all existing sprites to the new one.)
+(for backgrounds and sprites. Blank = clear of backgrounds and sprites. Add = add to existing sprites. Change = change all existing sprites to the new one.)
 
 ## Scene 1: 
 (Home background, MC idle sprite) [It was a beautiful day like no other. Your mom had packed you a delicious, home-cooked meal. (change to curry sprite) Curry and rice, your favorite! It was a wonderful meal that would make anyone dream about lunchtime all day. (change to regular lunchbox sprite). You reach for my cutesy, limited edition cat lunchbox that you lovingly named "Lucky". Gently placing the lunch into your bag, you zipped up the meal and happily left for school.]
