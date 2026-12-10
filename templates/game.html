@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mystery Quest</title>
+    <title>Mystery Quest Flask</title>
     <link rel="stylesheet" href= "{{ url_for('static', filename='style.css') }}">
 
 </head>
@@ -20,38 +20,54 @@
         </div>
     </div>
 
-    <p>{% if speaker %}<strong>{{ speaker }}</strong>: {% endif %}{{ description }}</p>
+    <div class="dialogue">
+        {% if text %}
+            {% if speaker %}
+                <div class="speaker">{{ speaker }}</div>
+            {% else %}
+                <div class="narrator"></div>
+            {% endif %}
+        {% endif %}
+    
+        <div class="text">
+            {% if text %}
+                <div class="line">{{ text }}</div>
+            {% endif %}
 
-    {% if next_line %}
-        <div class="next-line">
-            <a href="{{ url_for('play_game', scene_id=scene_id, line_index=next_line) }}">Next</a>
-        </div>
+            {# Buttons show up inside text box #}
+            {% if next_line %}
+                <div class="next-line">
+                    <span class="choice-item">
+                        <a href="{{ url_for('play_game', scene_id=scene_id, line_index=next_line) }}">Next</a>
+                    </span>
+                </div>
 
-    {% elif choices %} {# If there are choices, show them #}
-        <div class="choices">
-            <p>{{prompt or 'What do you want to do?'}}</p> {# Line for prompt or default prompt #}
-            {% for choice_text, next_room_id in choices.items() %} {# Loop through the choices #}
-                <span class="choice-item">
-                    {# Create a link that goes to the 'play_scene' route with the next scene's ID #}
-                    &gt; <a href="{{ url_for('play_game', scene_id=next_room_id) }}">{{ choice_text }}</a>
-                </span>
-            {% endfor %}
-        </div>
+            {% elif choices %} {# If there are choices, show them #}
+                <div class="choices">
+                    <p>{{prompt or 'What do you want to do?'}}</p> {# Line for prompt or default prompt #}
+                    {% for choice_text, next_scene_id in choices.items() %} {# Loop through the choices #}
+                        <span class="choice-item">
+                            &gt; <a href="{{ url_for('play_game', scene_id=next_scene_id) }}">{{ choice_text }}</a>
+                        </span>
+                    {% endfor %}
+                </div>
 
-    {% elif next_scene %} {# If there's a next scene with no choices, no prompt #}
-        <div class="choices">
-            <span class="choice-item">
-                <a href="{{ url_for('play_game', scene_id=next_scene) }}">Continue</a>
-            </span>
-        </div>
+            {% elif next_scene %} {# If there's a next scene with no choices/no prompt #}
+                <div class="continue">
+                    <span class="choice-item">
+                        <a href="{{ url_for('play_game', scene_id=next_scene) }}">Continue</a>
+                    </span>
+                </div>
 
-    {% else %} {# If no choices, the game has ended #}
-        <div class="end-game-message">
-            <p>The end!</p>
-            <div class="restart-link">
-                <a href="{{ url_for('play_game', scene_id='scene_1') }}">Start Over</a>
-            </div>
+            {% else %} {# If no choices, the game has ended #}
+                <div class="end-game-message">
+                    <p>The End</p>
+                    <div class="restart-link">
+                        <a href="{{ url_for('play_game', scene_id='scene_1') }}">Start Over</a>
+                    </div>
+                </div>
+            {% endif %}
         </div>
-    {% endif %}
+    </div>
 </body>
 </html>

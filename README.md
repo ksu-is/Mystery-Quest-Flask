@@ -12,6 +12,8 @@ AI was used in creating this project. See AI_USAGE.md for details.
 To create the visual novel style, backgrounds and sprites will be used. All backgrounds are free assets from the ibisPaint X material tool library. All sprites were drawn by me. 
 
 ## Possible Future Improvements:
+- Add title screen
 - Add user input for main character name
 - Animations (ex. fade out, fade in, sprite animation, text animation)
 - Highlight speaker sprite (darken the sprite not speaking)
+- make scenes non-repeatable (after scene plays, remove option to select again)

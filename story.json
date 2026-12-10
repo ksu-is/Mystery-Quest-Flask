@@ -10,8 +10,8 @@
   "scene_2": {
     "lines": [
       {"background": "classroom", "sprites": ["mc_idle"], "text": "When you get to class, you set the lunchbox under your desk, next to your bookbag."},
-      {"speaker": "MC", "text": "I’m so excited for lunch today! My mom made me curry, I can’t stop thinking about it…"},
-      {"add_sprites": ["li"], "speaker": "Li", "text": "Wow, that's so nice. May and I are just gonna go to the cafeteria today. I wish I had a home-cooked lunch too…"},
+      {"speaker": "MC", "text": "I’m so excited for lunch today! My mom made me curry, I can’t stop thinking about it!"},
+      {"add_sprites": ["li"], "speaker": "Li", "text": "Wow, that's so nice. May and I are just gonna go to the cafeteria today. I wish I had a home-cooked lunch too..."},
       {"add_sprites": ["chris"], "speaker": "Chris", "text": "Your mom still packs you lunch like a little kid with a silly lunchbox?"},
       {"text": "Chris. Such a hater. He was always teasing you for your cute stuff!"},
       {"speaker": "MC", "text": "Lucky is not a silly lunchbox! You just wish you had such a cutesy, lovely meal like this. Ugh!"},
@@ -23,21 +23,22 @@
   "scene_3": {
     "lines": [
       {"background": "classroom", "sprites": ["mc_idle"], "text": "Finally, it’s lunchtime! You reached down and set Lucky onto your desk. Now, to go wash your hands! So exciting and hygienic!"},
-      {"background": "hallway", "speaker": "MC", "text": "Hmm hm hmm~~ La di da~~! Today is so lovely"},
+      {"background": "hallway", "speaker": "MC", "text": "Hmm hm hmm~~ La di da~~! Today is so lovely~"},
       {"background": "hallway", "speaker": "MC", "text": "Nothing could possibly ruin my day!"},
-      {"background": "classroom", "sprites": ["mc_idle"], "text": "You walk back into the classroom, ready to eat your lunch. But something is wrong…"},
+      {"background": "classroom", "sprites": ["mc_idle"], "text": "You walk back into the classroom, ready to eat your lunch. But something is wrong..."},
       {"background": "classroom", "sprites": ["lunchbox_smashed"], "text": "Oh. My. God. LUCKY!! YOUR BELOVED LUNCHBOX CAT!!! There was Lucky, fallen onto the ground. She had been MURDERED, DISEMBOWELED, and LEFT TO BLEED OUT!!!"},
-      {"sprites": ["mc_sad"], "speaker": "MC", "text": "LUCKY!!! Who did this to you… I won’t forgive whoever did this… I'LL AVENGE YOU!!"},
-      {"text": "And thus began your search. The search… for who killed your beloved Lucky!!!"},
+      {"sprites": ["mc_sad"], "speaker": "MC", "text": "LUCKY!!! Who did this to you... I won’t forgive them! I'LL AVENGE YOU!!"},
+      {"text": "And thus began your search. The search... for who killed your beloved Lucky!!!"},
       {"text": "First, you had to inspect the crime scene."},
-      {"sprites": ["lunchbox_smashed"], "text": "It looked like a strike to the chest had opened her insides that were now pouring out all over the floor… and there was something missing!"},
-      {"text": "The 'heart' cookie…!! Someone must have taken the heart like a sick trophy from their kill! Everyone in this class could be a suspect, and you had to search for clues and witnesses."}
+      {"sprites": ["lunchbox_smashed"], "text": "It looked like a strike to the chest had opened her insides that were now pouring out all over the floor. There was also something missing!"},
+      {"text": "The 'heart' cookie! Someone must have taken the heart like a sick trophy from their kill! Everyone in this class could be a suspect, and you had to search for clues and witnesses."}
     ],
     "next": "start"
   },
   "start": {
-    "background": "classroom",
-    "sprites": ["mc_idle"],
+    "lines": [
+      {"background": "classroom", "sprites": ["mc_idle"]}
+    ],
     "prompt": "Where to start?",
     "choices": {
       "Your friends Li and May sitting by the window": "li_may",
@@ -66,7 +67,7 @@
   "take_apple": {
     "lines": [
       {"background": "classroom", "sprites": ["apple"], "text": "You take the apple from Li and take a sad, sad bite of the apple."},
-      {"text": "It tastes… sweet! It reminds you that you have to keep on looking and avenge Lucky!"},
+      {"text": "It tastes... sweet! It reminds you that you have to keep on looking and avenge Lucky!"},
       {"sprites": ["mc_idle","li","may"], "speaker": "MC", "text": "Thanks guys, I’ll definitely do that tonight! Right now, I have to figure out what sick and twisted person did this to my poor Lucky!"},
       {"speaker": "May", "text": "Good luck!"}
     ],
@@ -75,9 +76,9 @@
   "refuse_apple": {
     "lines": [
       {"background": "classroom", "sprites": ["apple"], "text": "Anger builds up in your chest. The apple seems like a cheap way to make you feel better."},
-      {"sprites": ["mc_sad","li", "may"], "speaker": "MC", "text": "You think some apple would make me happy? I had a lovely meal waiting for me… How do I know you guys didn’t do this!"},
-      {"speaker": "Li", "text": "MC… are you serious? Don’t take the apple then, but we would never do that to you. It’s ridiculous you would even accuse us of that."},
-      {"speaker": "May", "text": "Yea, I think you’re getting a little hangry. Just go get something from the cafeteria."},
+      {"sprites": ["mc_sad","li", "may"], "speaker": "MC", "text": "You think some apple would make me happy? I bet you guys were jealous of my lunch!"},
+      {"speaker": "Li", "text": "MC... are you serious? Don’t take the apple then! But seriously, we would never do that to you. It’s ridiculous you would even accuse us of that."},
+      {"speaker": "May", "text": "Yea, I think you’re getting a little hangry. Just go get something from the cafeteria to eat."},
       {"text": "Sigh. They don’t get it. You lost something important here. You isolate yourself in silence for the rest of the school day."}
     ],
     "next": "sad_end"
@@ -99,10 +100,10 @@
       {"speaker": "MC", "text": "Hey, Eli! What are you doing here instead of eating lunch?"},
       {"speaker": "Eli", "text": "Oh, hey. I didn’t have time for lunch. I needed to finish this painting, so I ate a snack instead."},
       {"text": "He points to the side."},
-      {"sprites": ["cookie"], "text": "And there lies... Lucky’s heart(cookie)!!! Half eaten, at that."}, 
-      {"text": "That’s crazy… he took your cookie and maybe destroyed your lunch too?! Time for questioning…"},
-      {"sprites": ["mc_idle", "eli_creepy"], "speaker": "MC", "text": "Eli… where did you get that cookie from…"},
-      {"speaker": "Eli", "text": "Oh that? My friend said I could have it! I think they’re in your class, actually."},
+      {"sprites": ["cookie"], "text": "And there lies... Lucky’s heart (cookie) !!! Half eaten, at that."}, 
+      {"text": "That’s crazy. He took your cookie and destroyed your lunch too?! Time for questioning..."},
+      {"sprites": ["mc_idle", "eli_creepy"], "speaker": "MC", "text": "Eli, where did you get that cookie from..."},
+      {"speaker": "Eli", "text": "Oh that? My friend said I could have it! I think he's in your class, actually."},
       {"speaker": "MC", "text": "Well, that’s my cookie. That I brought for lunch today. Which was destroyed by someone today."},
       {"speaker": "Eli", "text": "Oh, what? I’m sorry, but I took it from my friend’s lunchbox. He told me to just get it from his lunchbox, so I did. Are you sure u guys don’t have the same cookie?"},
       {"speaker": "MC", "text": "Well, what did the lunchbox look like?"},
@@ -111,12 +112,12 @@
       {"speaker": "Eli", "text": "Oh, oops! Haha, I must have gotten the wrong lunchbox then, sorry! Here, you can have the rest of the cookie back!"},
       {"speaker": "MC", "text": "Did you also push my lunchbox to the ground?! That’s so messed up!"},
       {"speaker": "Eli", "text": "Hey, what? Why would I do that to you!? I made a simple mistake, really."},
-      {"text": "Sigh. You aren’t really close to Eli. You can’t tell if he’s a scheming murderer hiding the truth or just an idiot who took your cookie."}
+      {"text": "Sigh. You aren’t really close to Eli. You can’t tell if he’s a scheming murderer who's hiding the truth or just an idiot who took your cookie."}
     ],
     "prompt": "Will you:",
     "choices": {
       "Accuse Eli of the murder": "accuse_eli",
-      "Keep looking after Eli": "keep_looking_eli"
+      "Keep looking": "keep_looking_eli"
     }
   },
   "accuse_eli": {
@@ -127,8 +128,8 @@
       {"speaker": "Eli", "text": "I only took the cookie! I didn’t mess with your bag at all, it looked normal when I went in. I really thought it was my friend’s..."},
       {"text": "In anger, you throw a bunch of Eli’s paintbrushes across the room."},
       {"speaker": "MC", "text": "You’ll pay for this!"},
-      {"text": "You storm off back to your class, not before taking the half-eaten cookie and leaving Eli stunned."}
-    ],
+      {"text": "You storm off back to your class, taking the half-eaten cookie and leaving Eli stunned."}
+    ],  
     "next": "sad_end"
   },
   "keep_looking_eli": {
@@ -145,27 +146,27 @@
       {"speaker": "Chris", "text": "Nope, not a clue."},
       {"speaker": "MC", "text": "Really."},
       {"speaker": "Chris", "text": "Yep-!"},
-      {"text": "You think he just looks real suspicious. What’s he holding behind his hands?"},
+      {"text": "You just think he looks too suspicious. What’s he holding behind his hands?"},
       {"speaker": "MC", "text": "Hey. What are you holding back there?"},
-      {"sprites": ["baseball"], "text": "He shows you his hands and it's just a regular baseball."},
+      {"sprites": ["baseball"], "text": "He casually shows you his hands. It's just a regular baseball."},
       {"sprites": ["mc_idle", "chris"], "speaker": "Chris", "text": "See? I was gonna go play baseball with Leo. Now leave me alone, it’s not that big of a deal to bother everyone about."},
-      {"text": "That really pisses you off, but there’s no evidence that he did anything? You kinda should go clean up the mess, too."}
+      {"text": "That really pisses you off, but there’s no evidence that he did anything? You should probably clean up the mess, too."}
     ],
     "prompt": "Do you:",
     "choices": {
-      "Accuse Chris the first time": "accuse_chris",
+      "Accuse Chris": "accuse_chris",
       "Keep looking": "start"
     }
   },
   "accuse_chris": {
     "lines": [
       {"background": "classroom", "sprites": ["mc_sad", "chris_concern"], "speaker": "MC", "text": "You always make fun of my lunchbox, so of course you don’t think it’s a big deal!"},
-      {"speaker": "MC", "text": "I don't trust you.You’re so inconsiderate, so I bet you definitely did something!"},
+      {"speaker": "MC", "text": "I don't trust you.You’re so inconsiderate, so I you definitely did something!"},
       {"speaker": "Chris", "text": "Yea, whatever. I’m leaving!"},
-      {"sprites": ["mc_sad"], "text": "Chris leaves the classroom briskly, not looking back once. However, you notice he throws something into the trash…"},
-      {"text": "You go over to dig through the trash can like a maniac."},
-      {"sprites": ["paper_towel"], "text": "it’s a paper towel. With… stuff on it. Ew? You pick up the used paper towel that he threw away and sniff it(?)"},
-      {"text": "It smells... like curry!!!! This might be evidence that he had something to do with the crime."}
+      {"sprites": ["mc_sad"], "text": "Chris leaves the classroom briskly, not looking back once. However, you notice he throws something into the trash..."},
+      {"text": "You go to dig through the trash can like a maniac."},
+      {"sprites": ["paper_towel"], "text": "it’s a paper towel. With some... stuff on it. (Ew.) You pick up the used paper towel that he threw away and sniff it (?)"},
+      {"text": "It smells... like curry!!! This could be evidence that he had something to do with the crime."}
     ],
     "prompt": "Do you:",
     "choices": {
@@ -175,28 +176,28 @@
   },
   "follow_chris": {
     "lines": [
-      {"background": "hallway", "sprites": ["mc_sad", "chris_concern", "leo"], "text": "You run to catch up with chris. He’s already walking with his friend towards the courtyard."},
-      {"text": "You run up to them and yell at the top of your lungs."},
+      {"background": "hallway", "sprites": ["mc_sad", "chris_concern", "leo"], "text": "You run to catch up with Chris. He’s already walking with his friend towards the courtyard."},
+      {"text": "You yell at the top of your lungs."},
       {"speaker": "MC", "text": "Hey!!! Chris!! Stop right there!!"},
       {"text": "Chris and his friend turn to look at you crazy."},
       {"speaker": "Chris", "text": "What the hell?! What do you want this time?"},
       {"speaker": "MC", "text": "You’re caught. I know you did it! Look!"},
       {"sprites": ["paper_towel"], "text": "You hold up the paper towel."},
-      {"sprites": ["mc_sad", "chris_concern", "leo"], "speaker": "Leo", "text": "…uh, a used paper towel?"},
+      {"sprites": ["mc_sad", "chris_concern", "leo"], "speaker": "Leo", "text": "...uh, a used paper towel?"},
       {"speaker": "MC", "text": "Yes! I saw Chris throw it away and it has curry from my lunch on it! What did you do to Lucky..."},
       {"speaker": "Chris", "text": "Hey, you really gotta chill out."},
-      {"speaker": "MC", "text": "You're so evil! I was really looking forward to it and now I'm gonna be hungry and sad forever!"},
+      {"speaker": "MC", "text": "You're so evil! I was really looking forward to lunch and now I'm gonna be hungry and sad forever!"},
       {"text": "You start really putting the waterworks on. Chris and his friend look increasingly uncomfortable."},
       {"speaker": "Chris", "text": "Ok, ok, I'm sorry! I just kinda... accidentally... knocked over the bag with my baseball..."},
       {"speaker": "Chris", "text": "But since it was left open on your desk, the curry just fell out!"},
-      {"speaker": "Leo", "text": "Bro, that’s kinda messed up. You just ruined her lunch today."},
+      {"speaker": "Leo", "text": "Bro, that’s kinda messed up. You actually ruined her lunch today."},
       {"speaker": "Chris", "text": "I didn’t mean to, the bag was left wide open!"},
       {"speaker": "MC", "text": "First of all, I definitely didn’t leave it open, I wouldn’t do something so stupid."},
-      {"speaker": "MC", "text": "Second, you murderer! You killed my precious Lucky! You really owe me…"},
+      {"speaker": "MC", "text": "Second, you murderer! You killed my precious Lucky! You really owe me."},
       {"speaker": "Chris", "text": "Fine, fine. I’m sorry, ok? What do you want from me?"},
       {"sprites": ["mc_idle", "chris_concern", "leo"], "speaker": "MC", "text": "Hmmm. You owe me a cinnamon roll from the cafeteria. Every single day. For a week."},
       {"text": "You watch him sigh and share a look with his friend."},
-      {"speaker": "Chris", "text": "Fine. I’ll do it, but only because you’re so annoying that I don’t want you to keep bothering me about this. Are we dismissed yet?"},
+      {"speaker": "Chris", "text": "Fine, I’ll do it. Only because you’re so annoying and I don’t want you to keep bothering me about this. Are we dismissed yet?"},
       {"speaker": "MC", "text": "Hehe. Only after you get me that cinnamon roll."},
       {"text": "He begrudging nods his head and the two of them start walking towards the cafeteria instead. Success!"}
     ],
@@ -204,20 +205,20 @@
   },
   "brush_off": {
     "lines": [
-      {"background": "classroom", "sprites": ["mc_idle"], "text": "Ok. To be fair, going through the trash and sniffing a used paper towel is kinda crazy. Maybe you need to take a breather and calm down…"}
+      {"background": "classroom", "sprites": ["mc_idle"], "text": "Ok. To be fair, going through the trash and sniffing a used paper towel is kinda crazy. Maybe you need to take a breather and calm down..."}
     ],
     "next": "start"
   },
   "sad_end": {
     "lines": [
-      {"background": "evening_sad", "sprites": ["mc_sad"], "text": "Sigh, what a day. You walk home gloomy, sad, and hungry as you carry the remains of Lucky."},
+      {"background": "evening_sad", "sprites": ["mc_sad"], "text": "Sigh, what a horribleday. You walk home gloomy, sad, and hungry as you carry the remains of Lucky."},
       {"text": " You won’t forget the pain of today, losing a dear, dear lunch like that."}
     ]
   },
   "good_end": {
     "lines": [
-      {"background": "evening_happy", "sprites": ["mc_happy"], "text": "What a day! The day started out rocky, but at least you found out who did it! And now Chris owes you free food the rest of the week, what a good deal!"},
-      {"text": "Time to head home, clean your lunchbox, and eat a yummy dinner with your mom!"}
+      {"background": "evening_happy", "sprites": ["mc_happy"], "text": "Yippee! The day started out rocky, but at least you found out who did it! And now Chris owes you free food the rest of the week, what a good deal!"},
+      {"text": "Time to head home, clean your lunchbox, and eat a yummy dinner at home!"}
     ]
   }
 }

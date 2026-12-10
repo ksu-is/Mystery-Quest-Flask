@@ -1,90 +1,143 @@
-        body {
-            font-family: 'Georgia', serif;
-            max-width: 700px;
-            margin: 40px auto;
-            padding: 20px;
-            background-color: #f4f4f4;
-            color: #333;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            line-height: 1.6;
-        }
-        h1 {
-            color: #2c3e50;
-            text-align: center;
-            border-bottom: 2px solid #ccc;
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-        }
-        p {
-            margin-bottom: 15px;
-            font-size: 1.1em;
-        }
-        .choices {
-            margin-top: 30px;
-            border-top: 1px solid #eee;
-            padding-top: 20px;
-        }
-        .choices p {
-            font-weight: bold;
-            font-size: 1.15em;
-            color: #555;
-            margin-bottom: 15px;
-        }
-        .choice-item {
-            display: block; /* Each choice on a new line */
-            margin-bottom: 10px;
-        }
-        .choice-item a {
-            text-decoration: none;
-            color: #007bff;
-            background-color: #e9f5ff;
-            padding: 10px 15px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            display: inline-block; /* Allows padding and background */
-            min-width: 120px; /* Ensure buttons are somewhat consistent */
-            text-align: center;
-            border: 1px solid #007bff;
-        }
-        .choice-item a:hover {
-            background-color: #007bff;
-            color: white;
-            text-decoration: none;
-            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
-        }
-        .end-game-message {
-            margin-top: 30px;
-            padding: 15px;
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-            border-radius: 5px;
-            text-align: center;
-        }
-        .restart-link {
-            display: block;
-            margin-top: 20px;
-            text-align: center;
-        }
-        /* Scene container for art. */
-        .scene {
-            position: relative;
-            aspect-ratio: 16 / 9;
-            background-color: #222;
-            background-size: cover;
-            background-position: center;
-            margin-bottom: 20px;
-        }
-        .sprites {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-        }
-        .sprites img {
-            height: 100%;
-            max-width: 45%;
-            object-fit: contain;
-        }
+html{
+    background-color: #020929;
+    background-image: url('backgrounds/page_bg.PNG');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}        
+body {
+    font-family: 'Helvetica', sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #aad8eb;
+    color: #020929;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    line-height: 1.6;
+}
+h1 {
+    color: #020929;
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    font-size: 3em;
+}
+p {
+    margin: 0 0 15px;
+    font-size: 1.1em;
+}
+/* Dialogue and speaker/narrator styling */
+.dialogue {
+    margin-bottom: 5px;
+}
+.speaker, .narrator {
+    height: 2.3em; /* Set amount of space for speaker/narration */
+    margin-bottom: 5px;
+    display: flex;
+    align-items: flex-start;
+    background-color: #162052c5;
+    border: 4px solid #162052;
+    color:#e9f5ff;
+    font-size: 1.2em;
+    font-weight: bold;
+    line-height: 2.2em;
+    padding: 0 20px;
+    border-radius: 8px;
+}
+.text {
+    background-color: #243279b6;
+    border: 4px solid #162052;
+    color: #e9f5ff;
+    font-size: 1.15em;
+    padding: 10px 15px;
+    border-radius: 8px;
+    min-height: 8em; 
+    position: relative; /* (AI Generated code)For positioning the next-line button */
+}
+/* (AI Generated code)Keep next-line button stationary at bottom of text area */
+.next-line, .continue {
+    position:absolute;
+    bottom: 5px;
+    right:15px;
+}
+/* Choices styling */
+.choices {
+    margin-top: 0;
+    border-top: none;
+    padding-top: 0px;
+}
+.choices p {
+    font-weight: bold;
+    font-size: 1.15em;
+    color: #e9f5ff;
+    margin-bottom: 15px;
+}
+.choice-item {
+    display: block; /* Each choice on a new line */
+    margin-bottom: 10px;
+}
+.choice-item a {
+    text-decoration: none;
+    color: #e9f5ff;
+    background-color: #162052ad;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: inline-block; /* Allows padding and background */
+    min-width: 120px; /* Ensure buttons are somewhat consistent */
+    text-align: center;
+    border: 1px solid #aad8eb;
+}
+.choice-item a:hover {
+    background-color: #aad8eb;
+    color: #020929;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(170, 216, 235, 0.3);
+}
+.end-game-message {
+    font-family: "Brush Script MT", cursive;
+    font-size: 2.5em;
+    margin-top: 10px;
+    padding: 15px;
+    background-color: #4B6299;
+    color: #e9f5ff;
+    text-align: center;
+}
+/* Restart link styling */
+.restart-link {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 0.4em;
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+}
+.restart-link a {
+        color:#020929;
+}
+.restart-link a:hover {
+        color:#e9f5ff;
+}
+/* Scene container for art. */
+.scene {
+    border: 4px solid #162052;
+    border-radius: 8px;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: #020929;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 10px;
+}
+.sprites {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+.sprites img {
+    height: 100%;
+    max-width: 75%;
+    object-fit: contain;
+}
